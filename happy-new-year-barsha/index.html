@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year Barsha</title>
+  <meta name="description" content="A quiet, cinematic New Year note and gallery made for Barsha." />
+
+  <!-- Editorial & Bengali Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Hind+Siliguri:wght@300;400;500&family=Noto+Serif+Bengali:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top scroll progress shimmer -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scrollProgressBar"></span>
+  </div>
+
+  <!-- Soft ambient film grain & drifting glowing bokeh lights -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-lights" aria-hidden="true">
+    <span class="bokeh bokeh-1" data-parallax="0.14"></span>
+    <span class="bokeh bokeh-2" data-parallax="-0.10"></span>
+    <span class="bokeh bokeh-3" data-parallax="0.08"></span>
+    <span class="bokeh bokeh-4" data-parallax="-0.16"></span>
+    <span class="bokeh bokeh-5" data-parallax="0.12"></span>
+  </div>
+
+  <!-- Full-screen Canvas for sparkles, subtle confetti & midnight burst -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Glass Navigation -->
+  <header class="site-nav" id="siteNav">
+    <a href="#hero" class="nav-brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Barsha</span>
+      <span class="brand-year" id="navYear">2027</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#countdown">Countdown</a>
+      <a href="#moments">Moments</a>
+      <a href="#notes">Notes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#music">Music</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-music-btn" id="navMusicBtn" type="button" title="Play or pause our song" aria-label="Play song">
+        <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="navMusicLabel">Play Song</span>
+      </button>
+      <button class="nav-sparkle-btn" id="navCelebrateBtn" type="button" title="Release gentle confetti">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+        </svg>
+        <span>Sparkle</span>
+      </button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#countdown">Countdown</a>
+    <a href="#moments">Moments</a>
+    <a href="#notes">Notes</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#music">Music</a>
+    <button type="button" class="btn btn-glass" id="mobileMusicBtn">Play Song</button>
+    <button type="button" class="btn btn-gold" id="mobileCelebrateBtn">Release Sparkles</button>
+  </div>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="hero">
+      <!-- Smooth Cross-Fade Photo Backdrop -->
+      <div class="hero-media" data-parallax="0.16" aria-hidden="true">
+        <div class="hero-slide hero-slide-cover is-active" style="background-image: url('assets/couple-evening.jpg'); background-position: center 22%;"></div>
+        <div class="hero-slide hero-slide-portrait">
+          <span class="hero-slide-blur" style="background-image: url('assets/barsha-archway.jpg');"></span>
+          <span class="hero-slide-fg" style="background-image: url('assets/barsha-archway.jpg'); background-position: center 14%;"></span>
+        </div>
+        <div class="hero-slide hero-slide-portrait">
+          <span class="hero-slide-blur" style="background-image: url('assets/couple-fairylights-wide.jpg');"></span>
+          <span class="hero-slide-fg" style="background-image: url('assets/couple-fairylights.png'); background-position: center center;"></span>
+        </div>
+        <div class="hero-slide hero-slide-portrait">
+          <span class="hero-slide-blur" style="background-image: url('assets/barsha-sunlight-smile.jpg');"></span>
+          <span class="hero-slide-fg" style="background-image: url('assets/barsha-sunlight-smile.jpg'); background-position: center 10%;"></span>
+        </div>
+        <div class="hero-slide hero-slide-portrait">
+          <span class="hero-slide-blur" style="background-image: url('assets/barsha-sunlight-side.jpg');"></span>
+          <span class="hero-slide-fg" style="background-image: url('assets/barsha-sunlight-side.jpg'); background-position: center 10%;"></span>
+        </div>
+      </div>
+
+      <!-- Cinematic Vignette & Warm Glow Layers -->
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Subtle floating hero dust rings -->
+      <div class="hero-content">
+        <p class="eyebrow hero-stagger">
+          <span class="eyebrow-line"></span>
+          <span>December 31 · A quiet wish for you</span>
+          <span class="eyebrow-line"></span>
+        </p>
+
+        <h1 class="hero-title hero-stagger">
+          Happy New Year <span class="title-accent">Barsha</span>
+        </h1>
+
+        <p class="hero-subtitle-bn hero-stagger" lang="bn">
+          নতুন বছরের প্রথম আলোয়, শুধু তোমার জন্য কিছু সহজ আর উষ্ণ কথা।
+        </p>
+
+        <div class="hero-actions hero-stagger">
+          <a href="#countdown" class="btn btn-gold">
+            <span>See the Countdown</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn-glass" id="heroCelebrateBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+            </svg>
+            <span>Send Confetti</span>
+          </button>
+        </div>
+
+        <!-- Subtle hero slide indicator -->
+        <div class="hero-indicators hero-stagger" id="heroIndicators" aria-label="Background photo slides"></div>
+      </div>
+
+      <a href="#countdown" class="scroll-cue" aria-label="Scroll to countdown">
+        <span class="scroll-cue-label">Scroll</span>
+        <span class="scroll-cue-track"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ================= COUNTDOWN SECTION ================= -->
+    <section class="section countdown-section" id="countdown">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Counting down to midnight</p>
+          <h2 class="section-title" id="countdownTitle">Until January 1st</h2>
+          <p class="section-desc" id="countdownSubtitle">
+            Every quiet second brings us closer to a fresh beginning together.
+          </p>
+        </div>
+
+        <div class="countdown-card reveal" data-parallax="0.03">
+          <div class="countdown-glow" aria-hidden="true"></div>
+
+          <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="polite">
+            <div class="time-unit">
+              <div class="time-value-wrap">
+                <span class="time-value" id="cdDays">00</span>
+              </div>
+              <span class="time-label">Days</span>
+            </div>
+
+            <span class="time-sep" aria-hidden="true">:</span>
+
+            <div class="time-unit">
+              <div class="time-value-wrap">
+                <span class="time-value" id="cdHours">00</span>
+              </div>
+              <span class="time-label">Hours</span>
+            </div>
+
+            <span class="time-sep" aria-hidden="true">:</span>
+
+            <div class="time-unit">
+              <div class="time-value-wrap">
+                <span class="time-value" id="cdMinutes">00</span>
+              </div>
+              <span class="time-label">Minutes</span>
+            </div>
+
+            <span class="time-sep" aria-hidden="true">:</span>
+
+            <div class="time-unit">
+              <div class="time-value-wrap">
+                <span class="time-value" id="cdSeconds">00</span>
+              </div>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+
+          <!-- Midnight arrival celebration banner -->
+          <div class="midnight-banner" id="midnightBanner" hidden>
+            <p class="midnight-eyebrow">It is January 1st</p>
+            <h3 class="midnight-title">Welcome <span id="welcomeYear">2027</span>, Barsha</h3>
+            <p class="midnight-bn" lang="bn">নতুন বছরটা তোমার জন্য অনেক শান্তি আর আনন্দের হোক।</p>
+            <div class="midnight-actions">
+              <button type="button" class="btn btn-gold" id="replayCelebrationBtn">Celebrate Again</button>
+              <button type="button" class="btn btn-glass" id="backToCountdownBtn">View Countdown</button>
+            </div>
+          </div>
+
+          <div class="countdown-footer">
+            <span class="target-date" id="targetDateText">Target · January 1, 2027 · 00:00</span>
+            <button type="button" class="text-action" id="previewMidnightBtn">
+              Preview midnight glow ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CINEMATIC MOMENTS CROSS-FADE REEL ================= -->
+    <section class="section moments-section" id="moments">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">In soft focus</p>
+          <h2 class="section-title">Frames Worth Keeping</h2>
+          <p class="section-desc" lang="bn">
+            কয়েকটা প্রিয় মুহূর্ত, শান্ত আলোয় ধীরে ধীরে ভেসে ওঠে।
+          </p>
+        </div>
+
+        <div class="reel-shell reveal">
+          <div class="reel-stage" id="reelStage" aria-roledescription="carousel" aria-label="Cross-fade photo memories">
+            <!-- Slides populated & animated in JS -->
+          </div>
+
+          <div class="reel-meta">
+            <div class="reel-caption-box">
+              <span class="reel-index" id="reelIndex">01 / 05</span>
+              <h3 class="reel-caption-title" id="reelCaptionTitle">Evening Lights</h3>
+              <p class="reel-caption-bn" id="reelCaptionBn" lang="bn">সন্ধ্যের নরম আলোয় তোমার পাশে থাকার শান্তি।</p>
+            </div>
+
+            <div class="reel-controls">
+              <button type="button" class="icon-btn" id="reelPrevBtn" aria-label="Previous memory">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" id="reelPlayToggle" aria-label="Pause slideshow">
+                <svg id="reelPauseIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+                <svg id="reelPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" id="reelNextBtn" aria-label="Next memory">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reel-progress-track" aria-hidden="true">
+            <span class="reel-progress-fill" id="reelProgressFill"></span>
+          </div>
+          <div class="reel-dots" id="reelDots" aria-label="Choose slide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENGALI NOTES SECTION ================= -->
+    <section class="section notes-section" id="notes">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">A few quiet notes</p>
+          <h2 class="section-title">For You, In Bengali</h2>
+          <p class="section-desc">
+            Simple words, written gently—just the way I wanted to say them.
+          </p>
+        </div>
+
+        <div class="notes-grid">
+          <!-- Featured Note 01 (User's exact requested sentiment) -->
+          <article class="note-card note-card-featured reveal" data-parallax="0.03">
+            <div class="note-top">
+              <span class="note-number" lang="bn">০১</span>
+              <span class="note-tag" lang="bn">আলো ও শান্তি</span>
+            </div>
+            <p class="note-text" lang="bn">
+              “এই নতুন বছর তোমার দিনগুলো আরও আলো আর শান্তিতে ভরে উঠুক।”
+            </p>
+            <span class="note-rule" aria-hidden="true"></span>
+          </article>
+
+          <!-- Note 02 -->
+          <article class="note-card reveal" data-parallax="-0.02">
+            <div class="note-top">
+              <span class="note-number" lang="bn">০২</span>
+              <span class="note-tag" lang="bn">হাসি</span>
+            </div>
+            <p class="note-text" lang="bn">
+              “তোমার ওই সহজ হাসিটা যেন সারাবছর ঠিক এভাবেই থাকে, কোনো ক্লান্তি যেন ওটাকে ছুঁতে না পারে।”
+            </p>
+            <span class="note-rule" aria-hidden="true"></span>
+          </article>
+
+          <!-- Note 03 -->
+          <article class="note-card reveal" data-parallax="0.02">
+            <div class="note-top">
+              <span class="note-number" lang="bn">০৩</span>
+              <span class="note-tag" lang="bn">ছোট মুহূর্ত</span>
+            </div>
+            <p class="note-text" lang="bn">
+              “সবসময় খুব বড় কিছু হতে হবে না—ছোট ছোট ভালো মুহূর্তগুলোই যেন আমাদের দিনগুলো সুন্দর করে রাখে।”
+            </p>
+            <span class="note-rule" aria-hidden="true"></span>
+          </article>
+
+          <!-- Note 04 -->
+          <article class="note-card reveal" data-parallax="-0.02">
+            <div class="note-top">
+              <span class="note-number" lang="bn">০৪</span>
+              <span class="note-tag" lang="bn">পাশে থাকা</span>
+            </div>
+            <p class="note-text" lang="bn">
+              “যেদিন মনটা একটু ভারী লাগবে, সেদিনও মনে রেখো আমি আছি, চুপচাপ তোমার পাশে।”
+            </p>
+            <span class="note-rule" aria-hidden="true"></span>
+          </article>
+
+          <!-- Note 05 -->
+          <article class="note-card reveal" data-parallax="0.025">
+            <div class="note-top">
+              <span class="note-number" lang="bn">০৫</span>
+              <span class="note-tag" lang="bn">শুভকামনা</span>
+            </div>
+            <p class="note-text" lang="bn">
+              “নতুন বছরে তোমার নিজের সব স্বপ্নগুলো ধীরে ধীরে সত্যি হোক—আমার ভালোবাসা আর শুভকামনা সবসময় রইল।”
+            </p>
+            <span class="note-rule" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <div class="notes-signoff reveal">
+          <span class="signoff-spark" aria-hidden="true">✦</span>
+          <p class="signoff-bn" lang="bn">শুভ নববর্ষ, বর্ষা</p>
+          <p class="signoff-en">Wishing you gentle days ahead, always.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY SECTION ================= -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Memory Gallery</p>
+          <h2 class="section-title">Moments Together &amp; Of You</h2>
+          <p class="section-desc">
+            Click any photograph to view it softly in full frame—or add new memories below.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Photo 1: Wide feature -->
+          <figure class="gallery-item gallery-span-2 reveal" data-index="0">
+            <button type="button" class="gallery-trigger" aria-label="Open Evening Lights photo">
+              <img src="assets/couple-evening.jpg" alt="Barsha and her partner smiling together in soft evening bokeh lights" style="object-position: center 26%;" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-caption-title">Evening Lights</span>
+                <span class="gallery-caption-sub" lang="bn">নরম বোকেহ আলোর সন্ধ্যে</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Photo 2: Tall portrait -->
+          <figure class="gallery-item gallery-tall reveal" data-index="1">
+            <button type="button" class="gallery-trigger" aria-label="Open Quiet Grace photo">
+              <img src="assets/barsha-archway.jpg" alt="Barsha smiling softly in a red kurta by a stone archway" style="object-position: center 20%;" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-caption-title">Quiet Grace</span>
+                <span class="gallery-caption-sub" lang="bn">পাথরের খিলানে এক টুকরো হাসি</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Photo 3: Fairy lights selfie with soft ambient backdrop for transparent PNG -->
+          <figure class="gallery-item gallery-square reveal" data-index="2">
+            <button type="button" class="gallery-trigger gallery-trigger-ambient" aria-label="Open Under Fairy Lights photo">
+              <div class="ambient-fill" style="background-image: url('assets/couple-fairylights-wide.jpg');" aria-hidden="true"></div>
+              <img src="assets/couple-fairylights.png" alt="Close-up selfie under warm golden string lights" class="ambient-foreground" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-caption-title">Under Fairy Lights</span>
+                <span class="gallery-caption-sub" lang="bn">আলোর নিচে আমাদের মুহূর্ত</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Photo 4: Outdoor sunlight smile -->
+          <figure class="gallery-item gallery-portrait reveal" data-index="3">
+            <button type="button" class="gallery-trigger" aria-label="Open Warm Sunshine photo">
+              <img src="assets/barsha-sunlight-smile.jpg" alt="Barsha smiling warmly outdoors in a navy kurta and red trousers" style="object-position: center 4%;" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-caption-title">Warm Sunshine</span>
+                <span class="gallery-caption-sub" lang="bn">মিষ্টি রোদে চেনা হাসি</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Photo 5: Outdoor sunlight side glance -->
+          <figure class="gallery-item gallery-portrait reveal" data-index="4">
+            <button type="button" class="gallery-trigger" aria-label="Open Golden Afternoon photo">
+              <img src="assets/barsha-sunlight-side.jpg" alt="Barsha looking aside gently outdoors in winter sunlight" style="object-position: center 4%;" loading="lazy" />
+              <figcaption class="gallery-overlay">
+                <span class="gallery-caption-title">Golden Afternoon</span>
+                <span class="gallery-caption-sub" lang="bn">শীতের বিকেলে শান্ত আলো</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Placeholder Slot 1: Add more memories -->
+          <div class="gallery-item gallery-placeholder gallery-span-2 reveal" id="addMemoryCard">
+            <label class="placeholder-inner" for="photoUploadInput">
+              <span class="placeholder-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <path d="M12 8v8M8 12h8" />
+                </svg>
+              </span>
+              <span class="placeholder-title">Add More Memories</span>
+              <span class="placeholder-sub">Placeholder slot · upload photos for this session or drop files into <code>assets/</code></span>
+            </label>
+            <input type="file" id="photoUploadInput" accept="image/*" multiple hidden />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MUSIC SECTION (WITH PLACEHOLDERS) ================= -->
+    <section class="section music-section" id="music">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Soundtrack</p>
+          <h2 class="section-title">A Quiet Song for Midnight</h2>
+          <p class="section-desc">
+            Press play to let our song loop softly while you scroll—plus extra placeholder slots below if you want to add more tracks.
+          </p>
+        </div>
+
+        <div class="music-card reveal">
+          <div class="music-visual">
+            <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-center">
+                <img src="assets/couple-evening.jpg" alt="" id="musicCoverArt" />
+              </div>
+              <span class="vinyl-pin"></span>
+            </div>
+
+            <div class="eq-bars" id="eqBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="music-player">
+            <div class="now-playing-meta">
+              <span class="player-badge" id="playerBadge">Now Ready · Our Song</span>
+              <h3 class="track-title" id="trackTitle">For Barsha · ঠিক এমন এভাবে</h3>
+              <p class="track-artist" id="trackArtist">A soft song chosen for this New Year · Loops gently</p>
+            </div>
+
+            <div class="player-progress">
+              <span class="time-stamp" id="audioCurrent">0:00</span>
+              <input
+                type="range"
+                id="audioSeek"
+                class="range-slider"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Track progress"
+              />
+              <span class="time-stamp" id="audioDuration">∞</span>
+            </div>
+
+            <div class="player-controls">
+              <button type="button" class="icon-btn" id="musicPrevBtn" aria-label="Previous track">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                </svg>
+              </button>
+
+              <button type="button" class="play-btn" id="musicPlayBtn" aria-label="Play music">
+                <svg id="musicPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+                <svg id="musicPauseIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+                  <rect x="6" y="5" width="4.2" height="14" rx="1.2" />
+                  <rect x="13.8" y="5" width="4.2" height="14" rx="1.2" />
+                </svg>
+              </button>
+
+              <button type="button" class="icon-btn" id="musicNextBtn" aria-label="Next track">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+                </svg>
+              </button>
+
+              <div class="volume-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <input
+                  type="range"
+                  id="audioVolume"
+                  class="range-slider range-volume"
+                  min="0"
+                  max="1"
+                  step="0.02"
+                  value="0.6"
+                  aria-label="Volume"
+                />
+              </div>
+            </div>
+
+            <div class="playlist" id="playlist" role="list" aria-label="Playlist"></div>
+
+            <div class="upload-audio-row">
+              <label for="audioUploadInput" class="btn btn-glass btn-sm">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Add Your Own Song (.mp3)</span>
+              </label>
+              <input type="file" id="audioUploadInput" accept="audio/*" hidden />
+              <span class="upload-hint">Local preview · or add MP3 paths in <code>script.js</code></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner reveal">
+      <div class="footer-ornament" aria-hidden="true">
+        <span></span>
+        <span class="ornament-diamond">✦</span>
+        <span></span>
+      </div>
+
+      <p class="footer-bn" lang="bn">ভালো থেকো, আর সারাবছর এভাবেই হাসিখুশি থেকো।</p>
+      <p class="footer-headline">Happy New Year Barsha</p>
+      <p class="footer-meta">Made with warmth · December 31 → January 1</p>
+
+      <div class="footer-actions">
+        <button type="button" class="text-action" id="footerCelebrateBtn">Release sparkles ✨</button>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="#hero" class="text-action">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= GALLERY LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close viewer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <figure class="lightbox-content">
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption class="lightbox-caption">
+        <span class="lightbox-count" id="lightboxCount">1 / 5</span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxSub" lang="bn"></p>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Hidden audio element for user-uploaded or custom MP3 playlist tracks -->
+  <audio id="audioEl" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
